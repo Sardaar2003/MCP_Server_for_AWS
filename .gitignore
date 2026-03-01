@@ -1,0 +1,20 @@
+# Virtual environments
+venv/
+mcp_server/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# Streamlit secrets
+.streamlit/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
