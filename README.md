@@ -1,142 +1,169 @@
-# 🚀 AI Cloud Controller (MCP + LangChain + AWS)
+# AI Cloud Controller
 
-An AI-powered Cloud Infrastructure Controller that allows users to
+An AI-powered Cloud Infrastructure Controller that enables users to
 manage AWS EC2 instances using natural language.
 
-This project combines:
+This project integrates:
 
 -   FastAPI (MCP Server)
 -   LangChain Tool Binding
 -   OpenAI LLM
 -   Streamlit Frontend
 -   AWS EC2 Integration
--   Dynamic Tool Discovery
+-   Dynamic Tool Discovery Architecture
 
 ------------------------------------------------------------------------
 
-## 🧠 What This Project Does
+## Overview
 
-Instead of manually managing EC2 from AWS Console, you can:
+AI Cloud Controller allows users to interact with AWS infrastructure
+using conversational commands instead of manually navigating the AWS
+Console.
 
--   🔍 List EC2 instances
--   ▶️ Start EC2 instances
--   ⏹ Stop EC2 instances
--   💬 Interact through natural language chat
+### Example Commands
 
-Example:
+    Show my EC2 instances
+    Stop instance i-1234567890abcdef0
+    Start instance i-0987654321abcdef0
 
-Show my EC2 instances\
-Stop instance i-1234567890
-
-The LLM automatically selects the correct tool and executes it via the
-MCP server.
+The system dynamically selects the appropriate tool and executes actions
+through a structured MCP (Model Control Plane) server.
 
 ------------------------------------------------------------------------
 
-## 🏗 Architecture Overview
+## Architecture
 
-Frontend (Streamlit)\
-↓\
-LangChain LLM Agent\
-↓\
-Dynamic Tool Binding (via /tools endpoint)\
-↓\
-MCP Server (FastAPI)\
-↓\
-AWS EC2 API
+    Streamlit Frontend
+            │
+            ▼
+    LangChain LLM Agent
+            │
+            ▼
+    Dynamic Tool Binding (via /tools endpoint)
+            │
+            ▼
+    FastAPI MCP Server
+            │
+            ▼
+    AWS EC2 API
 
-------------------------------------------------------------------------
+### Key Design Principles
 
-## 📁 Project Structure
-
-MCP_Server_For_AWS/ │ ├── mcp_server/ │ ├── main.py │ ├── registry.py │
-└── tools/ │ ├── mcp_client/ │ ├── client.py │ ├── tool_binding.py │ └──
-llm_agent.py │ ├── frontend/ │ └── app.py │ └── README.md
-
-------------------------------------------------------------------------
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the repository
-
-git clone https://github.com/YOUR_USERNAME/ai-cloud-controller.git\
-cd ai-cloud-controller
+-   Dynamic tool discovery
+-   Clear separation between reasoning layer and execution layer
+-   Multi-user AWS credential handling (runtime injection)
+-   Validation guardrails before destructive operations
+-   Modular and extensible tool registry
 
 ------------------------------------------------------------------------
 
-### 2️⃣ Create virtual environment
+## Project Structure
 
-python -m venv venv\
-venv`\Scripts`{=tex}`\activate   `{=tex}(Windows)
-
-------------------------------------------------------------------------
-
-### 3️⃣ Install dependencies
-
-pip install fastapi uvicorn streamlit langchain langchain-core
-langchain-openai boto3 requests
-
-------------------------------------------------------------------------
-
-### 4️⃣ Start MCP Server
-
-cd mcp_server\
-uvicorn main:app --reload
-
-Visit:\
-http://localhost:8000/tools
+    MCP_Server_For_AWS/
+    │
+    ├── mcp_server/
+    │   ├── main.py
+    │   ├── registry.py
+    │   └── tools/
+    │
+    ├── mcp_client/
+    │   ├── client.py
+    │   ├── tool_binding.py
+    │   └── llm_agent.py
+    │
+    ├── frontend/
+    │   └── app.py
+    │
+    └── README.md
 
 ------------------------------------------------------------------------
 
-### 5️⃣ Start Frontend
+## Installation
+
+### 1. Clone the Repository
+
+    git clone https://github.com/YOUR_USERNAME/ai-cloud-controller.git
+    cd ai-cloud-controller
+
+### 2. Create Virtual Environment
+
+Windows:
+
+    python -m venv venv
+    venv\Scripts\activate
+
+### 3. Install Dependencies
+
+    pip install fastapi uvicorn streamlit langchain langchain-core langchain-openai boto3 requests
+
+------------------------------------------------------------------------
+
+## Running the Application
+
+### Start MCP Server
+
+    cd mcp_server
+    uvicorn main:app --reload
+
+Verify tool discovery:
+
+    http://localhost:8000/tools
+
+### Start Frontend
 
 From project root:
 
-python -m streamlit run frontend/app.py
+    python -m streamlit run frontend/app.py
 
 ------------------------------------------------------------------------
 
-## 🔐 AWS Credentials
+## AWS Setup
 
-Create an IAM user in AWS:
+1.  Go to AWS Console → IAM
+2.  Create a new user
+3.  Enable Programmatic Access
+4.  Attach `AmazonEC2FullAccess` (for testing)
+5.  Copy Access Key ID and Secret Access Key
 
-1.  Go to AWS Console → IAM\
-2.  Create new user\
-3.  Enable Programmatic Access\
-4.  Attach AmazonEC2FullAccess (for testing)\
-5.  Copy Access Key + Secret Key
-
-⚠️ Never commit credentials to GitHub.
+Credentials are provided at runtime via the UI and are not stored.
 
 ------------------------------------------------------------------------
 
-## 🔥 Features Implemented
+## Implemented Features
 
--   Dynamic MCP tool registry\
--   LLM tool-binding via LangChain\
--   EC2 listing tool\
--   EC2 start/stop tool\
--   Validation guardrails\
--   Chat-based frontend
-
-------------------------------------------------------------------------
-
-## 🚀 Future Improvements
-
--   IAM role-based authentication\
--   Confirmation before destructive actions\
--   Cost monitoring integration\
--   CloudWatch metrics tool\
--   Docker containerization\
--   Deployment to AWS EC2
+-   Dynamic MCP tool registry
+-   LLM tool-binding via LangChain
+-   EC2 instance listing
+-   EC2 start/stop operations
+-   Input validation guardrails
+-   Chat-based user interface
 
 ------------------------------------------------------------------------
 
-## 📌 Author
+## Security Considerations
 
-Built as a GenAI + Cloud Automation project combining LLM orchestration
-with real AWS infrastructure control.
+-   Credentials are never hardcoded
+-   Runtime validation prevents malformed API calls
+-   Tool execution is separated from LLM reasoning layer
 
 ------------------------------------------------------------------------
 
-⭐ If you found this useful, consider starring the repository!
+## Future Enhancements
+
+-   IAM role-based authentication
+-   Confirmation workflow before destructive actions
+-   Cost monitoring integration
+-   CloudWatch metrics tool
+-   Docker containerization
+-   Production deployment on AWS EC2
+
+------------------------------------------------------------------------
+
+## Author
+
+Built as an advanced GenAI + Cloud Automation project demonstrating LLM
+orchestration integrated with real AWS infrastructure control.
+
+------------------------------------------------------------------------
+
+If you find this project useful, consider starring the repository.
